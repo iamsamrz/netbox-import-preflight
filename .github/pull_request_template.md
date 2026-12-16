@@ -1,0 +1,8 @@
+## Summary
+
+Describe what changed and why.
+
+## Checklist
+
+- [ ] I ran the tests locally with `python3 -m unittest discover -s tests -v`.
+- [ ] I confirmed combined line and branch coverage is at least 95% using the [local coverage instructions](https://github.com/iamsamrz/netbox-import-preflight/blob/main/CONTRIBUTING.md#measure-coverage-locally).
