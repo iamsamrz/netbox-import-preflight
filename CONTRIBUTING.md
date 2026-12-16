@@ -40,3 +40,7 @@ Open a pull request targeting `main`. Both required jobs in the [Tests workflow]
 To inspect CI coverage, open the workflow run summary or download the `coverage` artifact from that run.
 
 Both jobs also verify that the fictional Excel CSV fails with the default settings, converts successfully from Windows-1252 and semicolon-delimited CSV to UTF-8 and comma-delimited CSV, and passes with the default settings after conversion.
+
+## Enable auto-merge
+
+While the required checks are pending, open the merge box on your pull request and choose **Enable auto-merge**, then confirm the merge method. GitHub merges the PR after both test jobs pass, including the 95% coverage check. GitHub then deletes the source branch when it is eligible for automatic deletion.
