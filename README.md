@@ -4,6 +4,8 @@
 
 Check spreadsheet CSV files locally before uploading them to NetBox. The CLI diagnoses encoding, delimiter, header, and row-width problems. It can write a fresh UTF-8, comma-separated copy while preserving the parsed cell values.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local tests, coverage, and pull request requirements.
+
 ## Quick start
 
 Requires Python 3.9 or later. The CLI uses only the standard library.
