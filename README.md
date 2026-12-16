@@ -1,5 +1,7 @@
 # NetBox Import Preflight
 
+[![Tests](https://github.com/iamsamrz/netbox-import-preflight/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/netbox-import-preflight/actions/workflows/tests.yml)
+
 Check spreadsheet CSV files locally before uploading them to NetBox. The CLI diagnoses encoding, delimiter, header, and row-width problems. It can write a fresh UTF-8, comma-separated copy while preserving the parsed cell values.
 
 ## Quick start
