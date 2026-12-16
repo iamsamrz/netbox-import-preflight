@@ -34,6 +34,9 @@ jobs:
           name: coverage
           path: coverage.json
           if-no-files-found: error
+      - name: Enforce 95% coverage minimum
+        if: matrix.python-version == '3.14'
+        run: python -m coverage report --fail-under=95
       - name: Verify Excel CSV conversion
         shell: bash
         run: |
