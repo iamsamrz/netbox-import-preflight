@@ -63,6 +63,23 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("1 data row", result.stdout)
 
+    def test_missing_header_blank_column_and_wrong_encoding(self):
+        cases = (
+            (b"\n\n", "No CSV header found."),
+            (b"name,  \nedge-demo-01,active\n", "a column name is blank."),
+            (b"name\x00,site\nedge-demo-01,lab-east\n", "Input contains NUL characters."),
+        )
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "input.csv"
+            output = Path(directory) / "normalized.csv"
+            for contents, message in cases:
+                with self.subTest(message=message):
+                    source.write_bytes(contents)
+                    result = cli(source, "--output", output)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(message, result.stderr)
+                    self.assertFalse(output.exists())
+
     def test_unclosed_quote(self):
         with TemporaryDirectory() as directory:
             source = Path(directory) / "input.csv"
