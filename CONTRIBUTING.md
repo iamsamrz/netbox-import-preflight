@@ -28,7 +28,7 @@ python -m coverage json -o coverage.json
 python -c 'import json, sys; sys.exit(0 if json.load(open("coverage.json"))["totals"]["percent_covered"] >= 95 else 1)'
 ```
 
-The configuration measures line and branch coverage for `preflight.py`, including CLI subprocesses started by the tests. The `Missing` column shows what the tests did not exercise. The final command checks the unrounded percentage against the same 95% minimum as CI and exits with a nonzero status if coverage falls below it.
+The configuration measures line and branch coverage for `preflight.py`, including CLI subprocesses started by the tests. The `Missing` column shows which lines and branch paths the tests did not exercise. The final command checks the unrounded percentage against the same 95% minimum as CI and exits with a nonzero status if coverage falls below it.
 
 ## Before merging into main
 
