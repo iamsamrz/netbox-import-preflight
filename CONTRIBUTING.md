@@ -37,4 +37,6 @@ Open a pull request targeting `main`. Both required jobs in the [Tests workflow]
 - **`tests (3.9)`** runs the test suite on the minimum supported Python version.
 - **`tests (3.14)`** runs the test suite with coverage, uploads `coverage.json`, and requires at least 95% combined line and branch coverage.
 
+To inspect CI coverage, open the workflow run summary or download the `coverage` artifact from that run.
+
 Both jobs also verify that the fictional Excel CSV fails with the default settings, converts successfully from Windows-1252 and semicolon-delimited CSV to UTF-8 and comma-delimited CSV, and passes with the default settings after conversion.
