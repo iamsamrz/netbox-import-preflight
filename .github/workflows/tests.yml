@@ -1,0 +1,33 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify Excel CSV conversion
+        shell: bash
+        run: |
+          sample=examples/devices-excel.csv
+          output="$RUNNER_TEMP/devices-ready.csv"
+          status=0
+          python preflight.py "$sample" 2>"$RUNNER_TEMP/default-error.log" || status=$?
+          cat "$RUNNER_TEMP/default-error.log"
+          test "$status" -eq 1
+          grep -F 'Cannot decode input as utf-8-sig' "$RUNNER_TEMP/default-error.log"
+          python preflight.py "$sample" --encoding cp1252 --delimiter semicolon \
+            --require name --require site --output "$output"
+          python preflight.py "$output" --require name --require site
