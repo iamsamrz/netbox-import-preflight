@@ -6,6 +6,8 @@ Check spreadsheet CSV files locally before uploading them to NetBox. The CLI dia
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local tests, coverage, and pull request requirements. See the [changelog](CHANGELOG.md) for release history.
 
+[Try the live NetBox Import Preflight demo](https://www.samzemeer.com/#netbox-import-preflight-demo) with the fictional Excel CSV.
+
 ## Quick start
 
 Requires Python 3.9 or later. The CLI uses only the standard library.
