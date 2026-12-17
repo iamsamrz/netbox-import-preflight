@@ -53,4 +53,4 @@ When preparing a release:
 
 1. Add a version heading directly below `## Unreleased`. Follow the existing format and link the heading to the corresponding GitHub release. For example, use `## [v1.1.0](https://github.com/iamsamrz/netbox-import-preflight/releases/tag/v1.1.0)` when preparing v1.1.0.
 2. Move the release's bullets under that heading. Keep `## Unreleased` at the top for future changes and preserve the previous version sections.
-3. Merge the changelog update through the required checks, then tag the merged commit with the same version and publish the GitHub release. Use the bullets from the matching version section as the release notes.
+3. Merge the changelog update through the required checks, then push a tag such as `v1.1.0` on that merged commit. The [Publish release workflow](.github/workflows/release.yml) reads the matching section from the tagged commit and publishes it as the GitHub release notes.
