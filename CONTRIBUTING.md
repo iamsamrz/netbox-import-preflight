@@ -44,3 +44,13 @@ Both jobs also verify that the fictional Excel CSV fails with the default settin
 ## Enable auto-merge
 
 While the required checks are pending, open the merge box on your pull request and choose **Enable auto-merge**, then confirm the merge method. GitHub merges the PR after both test jobs pass, including the 95% coverage check. GitHub then deletes the source branch when it is eligible for automatic deletion.
+
+## Update the changelog
+
+Add a short bullet under [Unreleased](CHANGELOG.md#unreleased) when a change affects how someone installs or uses the CLI, what it accepts, or what it reports. Examples include new flags, changes to conversion output or error messages, and fixes that users will notice. Tests, internal refactors, and routine documentation edits can skip the changelog unless they affect users.
+
+When preparing a release:
+
+1. Add a version heading directly below `## Unreleased`. Follow the existing format and link the heading to the corresponding GitHub release. For example, use `## [v1.1.0](https://github.com/iamsamrz/netbox-import-preflight/releases/tag/v1.1.0)` when preparing v1.1.0.
+2. Move the release's bullets under that heading. Keep `## Unreleased` at the top for future changes and preserve the previous version sections.
+3. Merge the changelog update through the required checks, then tag the merged commit with the same version and publish the GitHub release. Use the bullets from the matching version section as the release notes.
